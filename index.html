@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#111827">
+  <title>WorkoutTrack</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">WorkoutTrack</div>
+    <div class="auth-controls">
+      <span id="sync-status" class="badge">Local</span>
+      <button id="auth-btn" class="btn-small">Sign In</button>
+    </div>
+  </header>
+
+  <main id="app-container">
+    <section id="view-workout" class="view active">
+      <div class="routine-bar">
+        <select id="routine-select" aria-label="Select Workout"></select>
+        <button id="finish-workout-btn" class="btn-primary">Finish Workout</button>
+      </div>
+      <div id="exercise-list" class="card-stack"></div>
+    </section>
+
+    <section id="view-exercises" class="view">
+      <form id="add-exercise-form" class="card form-grid">
+        <h2>Add Exercise</h2>
+        <input type="text" id="ex-name" placeholder="Exercise name (e.g. Barbell Squat)" required>
+        <select id="ex-routine">
+          <option value="A">Workout A</option>
+          <option value="B">Workout B</option>
+        </select>
+        <div class="row-3">
+          <input type="number" id="ex-sets" value="5" min="1" max="10" placeholder="Sets" required>
+          <input type="number" id="ex-reps" value="5" min="1" max="30" placeholder="Reps" required>
+          <input type="number" id="ex-weight" value="20" step="0.5" min="0" placeholder="kg" required>
+        </div>
+        <div class="row-2">
+          <input type="number" id="ex-inc" value="2.5" step="0.5" min="0" placeholder="Increment (kg)" required>
+          <button type="submit" class="btn-primary">Add to Routine</button>
+        </div>
+      </form>
+      <div id="manage-list" class="card-stack"></div>
+    </section>
+
+    <section id="view-history" class="view">
+      <div class="history-actions">
+        <button id="export-btn" class="btn-secondary">Export JSON</button>
+        <label class="btn-secondary file-label">
+          Import JSON
+          <input type="file" id="import-input" accept=".json" hidden>
+        </label>
+      </div>
+      <div id="history-list" class="card-stack"></div>
+    </section>
+  </main>
+
+  <div id="timer-bar" class="timer-bar hidden">
+    <span id="timer-text">Rest: 01:30</span>
+    <div class="timer-actions">
+      <button id="timer-add" class="btn-small">+30s</button>
+      <button id="timer-skip" class="btn-small">Skip</button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-target="view-workout">Workout</button>
+    <button class="nav-btn" data-target="view-exercises">Routines</button>
+    <button class="nav-btn" data-target="view-history">History</button>
+  </nav>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
