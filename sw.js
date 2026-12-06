@@ -1,4 +1,4 @@
-const CACHE_NAME = 'workouttrack-v1';
+const CACHE_NAME = 'workouttrack-v2';
 const ASSETS = [
   './',
   './index.html',
